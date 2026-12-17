@@ -1,5 +1,7 @@
 # mymem 文庫
 
+**[最新版のテーマをダウンロード（ZIP）](https://github.com/ishizaka0/mymem-bunko/releases/latest/download/mymem-bunko.zip)**　[リリース一覧](https://github.com/ishizaka0/mymem-bunko/releases)
+
 「mymem 文庫」は、小説や投稿、固定ページを縦書き・横書きで読める WordPress テーマです。トップページでは、左に挿絵、右に縦書きの書名と著者名を並べた表紙から読み始められます。
 
 初めて読むときは「第一話から読む」を選びます。読書位置が保存されているときは「続きから読む」で前回の位置に戻れます。
@@ -83,7 +85,7 @@
 
 ## テーマを設置する
 
-1. WordPress の `wp-content/themes/` に `mymem-bunko` フォルダーを置きます。
+1. [mymem-bunko.zip](https://github.com/ishizaka0/mymem-bunko/releases/latest/download/mymem-bunko.zip) をダウンロードします。WordPress 管理画面で「外観」→「テーマ」→「テーマを追加」→「テーマのアップロード」を開き、ZIP を解凍せずに選んで「今すぐインストール」を押します。手動で設置する場合は解凍し、`wp-content/themes/` に `mymem-bunko` フォルダーを置きます。
 2. 管理画面の「外観」→「テーマ」で「mymem 文庫」を有効化します。既存のホームページ表示設定は保持されます。元のテーマへ戻すと表示も戻ります。
 3. 「文庫原稿」→「初回取り込み」で `story.php` の75節を専用の投稿タイプに一度だけ登録します。以降はデータベースの公開済み原稿を読み込みます。通常の投稿は変更しません。
 
@@ -157,3 +159,8 @@
 ![文庫原稿の一覧。本のタイトル、掲載順、章名、日付を確認できる](docs/WordPress2_ss.png)
 
 目次で本のタイトルを押すと、部と章の一覧が開きます。別の本の章も直接選べます。
+
+
+## 開発とリリース
+
+日常の開発には `develop` を使います。`main` へのマージ後に GitHub Actions が検証し、GitHub Releases にインストール用 ZIP を公開します。[開発とリリースの手順](CONTRIBUTING.md) を参照してください。

@@ -1,0 +1,63 @@
+name: Theme ZIP and release
+
+on:
+  push:
+    branches: [develop, main]
+  pull_request:
+    branches: [develop, main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check PHP and JavaScript
+        run: |
+          for file in *.php; do php -l "$file"; done
+          for file in *.js; do node --check "$file"; done
+      - name: Build and verify the WordPress theme
+        run: python3 scripts/package-theme.py
+      - name: Check the release version before merging
+        if: github.event_name == 'pull_request' && github.base_ref == 'main'
+        run: python3 scripts/package-theme.py --check-version
+
+  release:
+    needs: check
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency: theme-release
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Publish the installable ZIP for this commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=$(python3 scripts/package-theme.py --tag)
+          if git show-ref --verify --quiet "refs/tags/$tag" && [ "$(git rev-list -1 "$tag")" = "$GITHUB_SHA" ]; then
+            if gh release view "$tag" --json isDraft,assets --jq 'select(.isDraft == false) | .assets[].name' | grep -Fxq 'mymem-bunko.zip'; then
+              echo "Already published: $tag"
+              exit 0
+            fi
+            echo "::error::The tag exists but the release is incomplete. Inspect it before retrying."
+            exit 1
+          fi
+          python3 scripts/package-theme.py --check-version
+          python3 scripts/package-theme.py
+          digest=$(sha256sum dist/mymem-bunko.zip | cut -d ' ' -f 1)
+          gh release create "$tag" dist/mymem-bunko.zip \
+            --target "$GITHUB_SHA" --title "mymem 文庫 $tag" --latest --generate-notes \
+            --notes "WordPress の「外観」→「テーマ」→「テーマを追加」→「テーマのアップロード」で **mymem-bunko.zip** を選んでください。
+
+          SHA-256: $digest"
