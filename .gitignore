@@ -16,3 +16,4 @@
 .vscode/
 .playwright-mcp/
 node_modules/
+/dist/
