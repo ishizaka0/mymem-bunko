@@ -1,0 +1,37 @@
+.bunko-shelf{max-width:1540px;color:#242e39}
+.bunko-shelf .shelf-heading,.bunko-shelf .shelf-meta,.bunko-shelf .shelf-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.bunko-shelf .shelf-heading{justify-content:space-between;padding:14px 0 22px}
+.bunko-shelf .shelf-heading h1{font-weight:600;padding:0}
+.bunko-shelf h1 small{font:400 14px sans-serif;color:#646970;margin-left:8px}
+.bunko-shelf #shelf-search{margin-bottom:16px;width:min(100%,320px)}
+.bunko-shelf .shelf-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,390px),1fr));gap:24px}
+.bunko-shelf .shelf-book,.bunko-shelf .shelf-new{border-radius:10px}
+.bunko-shelf .shelf-book{padding:20px;background:white;border:1px solid #dcdfe1;box-shadow:0 2px 4px #16212c08;min-width:0}
+.bunko-shelf a{text-decoration:none}
+.bunko-shelf .shelf-main{display:block;container-type:inline-size;color:inherit}
+.bunko-shelf .shelf-spread{
+  position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1fr);aspect-ratio:9/5;
+  background:#f8f4eb;border-radius:4px 8px 8px 4px;
+  box-shadow:0 1px 0 #b7b2a8,0 3px 0 #faf9f4,0 4px 0 #d7d1c4,0 10px 18px -5px #22324338;
+  overflow:hidden;transition:transform .18s ease;
+}
+.bunko-shelf .shelf-spread::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 43%,#14192225 49.8%,#372c1b38 50%,#836a4320 51%,transparent 55%);box-shadow:inset 0 0 0 1px #4d392414;border-radius:inherit}
+.bunko-shelf .shelf-spread img{display:block;width:100%;height:100%;min-height:0;object-fit:cover}
+.bunko-shelf .shelf-paper{display:grid;grid-template-rows:1fr 5fr 1fr;place-items:center;min-width:0;min-height:0;font-family:"Yu Mincho","Hiragino Mincho ProN",serif;overflow:hidden}
+.bunko-shelf .shelf-imprint,.bunko-shelf .shelf-by{font-size:clamp(10px,2.4cqw,14px);white-space:nowrap;max-width:85%;overflow:hidden;text-overflow:ellipsis;letter-spacing:.1em}
+.bunko-shelf .shelf-imprint{color:#9f3727}
+.bunko-shelf .shelf-imprint b{display:inline-block;color:white;background:#ae3929;border-radius:2px;padding:0 .25em;transform:rotate(-5deg);margin:2px 4px}
+.bunko-shelf .shelf-title{writing-mode:vertical-rl;max-height:38cqw;font-size:4.15cqw;letter-spacing:.08em;line-height:1.7;overflow-wrap:anywhere}
+.bunko-shelf .shelf-title.long{font-size:3.15cqw}
+.bunko-shelf .latin,.bunko-shelf .grouped-number{text-orientation:upright}
+.bunko-shelf .tcy{text-combine-upright:all}
+.bunko-shelf rt{font-size:.48em}
+.bunko-shelf .shelf-main h2{color:inherit;font-size:17px;line-height:1.5;margin:22px 0 12px;overflow-wrap:anywhere}
+.bunko-shelf .shelf-main:hover{color:var(--wp-admin-theme-color)}
+@media(prefers-reduced-motion:no-preference){.bunko-shelf .shelf-main:hover .shelf-spread{transform:translateY(-3px)}}
+.bunko-shelf .shelf-meta{border-top:1px solid #eee;padding-top:14px;color:#646970;gap:16px}
+.bunko-shelf .shelf-meta>span{margin-right:auto}
+.bunko-shelf .shelf-new{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;border:1px dashed #adb4ba;min-height:180px;background:#ffffff54;color:#50575e;font-size:15px}
+.bunko-shelf .shelf-new:hover{color:var(--wp-admin-theme-color);border-color:currentColor;background:white}
+.bunko-shelf .shelf-new span{width:44px;height:44px;line-height:44px;background:white;border-radius:50%;box-shadow:0 1px 4px #16212c12}
+@media(max-width:520px){.bunko-shelf .shelf-book{padding:12px}.bunko-shelf .shelf-grid{gap:16px}.bunko-shelf .shelf-meta{gap:9px;font-size:12px}.bunko-shelf .shelf-new{min-height:100px}}

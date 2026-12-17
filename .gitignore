@@ -1,0 +1,18 @@
+# Finder / AppleDouble
+.DS_Store
+._*
+.AppleDouble/
+.Spotlight-V100/
+.Trashes/
+
+# Local configuration and editor files
+.env
+.env.*
+!.env.example
+*.log
+*.swp
+*~
+.idea/
+.vscode/
+.playwright-mcp/
+node_modules/

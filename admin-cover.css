@@ -1,0 +1,16 @@
+#bunko-art [hidden]{display:none}
+#bunko-art #bunko-preview{display:block;width:135px;height:150px;object-fit:cover;margin:12px 0}
+#bunko-crop{padding:22px;border:0;border-radius:14px;width:min(430px,92vw);max-height:94dvh;box-sizing:border-box;box-shadow:0 16px 70px #1113;color:#252c33}
+#bunko-crop::backdrop{background:rgb(9 20 32 / 56%)}
+#bunko-crop h2{font-size:18px;margin:0 0 8px;padding:0}
+#bunko-crop p{margin:6px 0;font-size:13px}
+#bunko-crop #bunko-viewport{position:relative;overflow:hidden;touch-action:none;cursor:grab;width:min(100%,43dvh);aspect-ratio:9/10;background:#eee;margin:15px auto;outline-offset:3px}
+#bunko-viewport:active{cursor:grabbing}
+#bunko-photo{position:absolute;max-width:none;max-height:none;pointer-events:none;user-select:none}
+#bunko-viewport::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 33.1%,#ffffff70 33.33%,transparent 33.6%,transparent 66.4%,#ffffff70 66.67%,transparent 66.9%),linear-gradient(transparent 33.1%,#ffffff70 33.33%,transparent 33.6%,transparent 66.4%,#ffffff70 66.67%,transparent 66.9%);box-shadow:inset 0 0 0 1px #0002;pointer-events:none}
+#bunko-crop .crop-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#bunko-crop .crop-row label{font-size:13px}
+#bunko-crop #bunko-zoom{flex:1;min-width:80px;width:auto;margin:0}
+#bunko-crop .crop-buttons{justify-content:flex-end;margin-top:14px}
+#bunko-crop #bunko-center{margin-right:auto}
+#bunko-crop #bunko-quality,#bunko-crop #bunko-error{color:#a33822}

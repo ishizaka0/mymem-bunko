@@ -1,0 +1,3 @@
+# Preserve the exact Shift_JIS bytes and line endings in the Aozora catalog.
+aozora/*.txt binary
+*.png binary
